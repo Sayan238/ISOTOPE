@@ -154,7 +154,7 @@ const Services = () => {
             return (
               <div 
                 key={service.id}
-                className="bg-white p-8 rounded-24 border border-slate-100 shadow-premium hover:shadow-premiumHover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                className="glass-card-premium p-8 rounded-24 flex flex-col justify-between"
               >
                 <div>
                   <div className="p-4 bg-primary/5 text-primary rounded-2xl mb-6 w-fit">
@@ -204,7 +204,7 @@ const Services = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {processSteps.map((step, idx) => (
             <div key={idx} className="relative group">
-              <div className="bg-white p-8 rounded-24 border border-slate-100 shadow-premium hover:shadow-premiumHover transition-all duration-300 h-full flex flex-col justify-between">
+              <div className="glass-card-premium p-8 rounded-24 h-full flex flex-col justify-between">
                 <div>
                   <span className="font-heading font-extrabold text-4xl text-primary/20 group-hover:text-primary transition-colors duration-300">
                     {step.step}
@@ -221,7 +221,7 @@ const Services = () => {
       </section>
 
       {/* Technologies Section */}
-      <section className="bg-white border-y border-slate-100 py-24 px-6 md:px-12">
+      <section className="bg-white/30 backdrop-blur-md border-y border-slate-200/50 py-24 px-6 md:px-12">
         <div className="max-w-7xl mx-auto text-center">
           <span className="text-xs font-semibold text-primary uppercase tracking-wider px-3 py-1 bg-primary/10 border border-primary/20 rounded-full">
             Technologies
@@ -235,13 +235,13 @@ const Services = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 max-w-4xl mx-auto text-left">
             {techStack.map((category, idx) => (
-              <div key={idx} className="bg-slate-50 p-6 rounded-24 border border-slate-200/60 shadow-premium">
+              <div key={idx} className="glass-card-premium p-6 rounded-24">
                 <span className="font-heading font-bold text-sm text-slateText">{category.category}</span>
                 <div className="flex flex-wrap gap-2 mt-4">
                   {category.items.map((item, itemIdx) => (
                     <span 
                       key={itemIdx} 
-                      className="text-xs bg-white border border-slate-200/80 text-slateText px-3 py-1.5 rounded-lg shadow-sm font-medium"
+                      className="text-xs bg-white/60 backdrop-blur-sm border border-slate-200/80 text-slateText px-3 py-1.5 rounded-lg shadow-sm font-medium"
                     >
                       {item}
                     </span>
@@ -270,7 +270,7 @@ const Services = () => {
             return (
               <div 
                 key={idx}
-                className="bg-white rounded-2xl border border-slate-100 shadow-premium overflow-hidden transition-all duration-300"
+                className="glass-card-premium rounded-2xl overflow-hidden"
               >
                 <button
                   onClick={() => toggleFaq(idx)}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Users, ArrowUpRight } from 'lucide-react';
+import { Users, ArrowUpRight, Terminal, Code, Briefcase, Cpu, PenTool, User } from 'lucide-react';
 import { Linkedin, Github } from '../../components/ui/BrandIcons';
 import PageWrapper from '../../components/layout/PageWrapper';
 import { teamData } from '../../data/teamData';
@@ -11,6 +11,35 @@ const Team = () => {
   const founders = teamData.filter(member => member.role === 'Founder');
   const ceo = teamData.filter(member => member.role === 'CEO');
   const coreMembers = teamData.filter(member => member.role === 'Core');
+
+  const renderTeamAvatar = (member) => {
+    let IconComponent = User;
+    if (member.id === 'sayan-barman') IconComponent = Terminal;
+    else if (member.id === 'sougato-kundu') IconComponent = Code;
+    else if (member.id === 'pritam-sarkar') IconComponent = Briefcase;
+    else if (member.id === 'soham-mangal') IconComponent = Cpu;
+    else if (member.id === 'sagnik-bera') IconComponent = PenTool;
+
+    return (
+      <div className={`w-32 h-32 md:w-36 md:h-36 shrink-0 rounded-2xl bg-gradient-to-tr ${member.gradient} flex flex-col items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform duration-300 relative overflow-hidden`}>
+        {/* Abstract background grids */}
+        <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:10px_10px]"></div>
+        
+        {/* Soft glowing core */}
+        <div className="absolute w-16 h-16 rounded-full bg-white/20 filter blur-xl animate-pulse"></div>
+        
+        {/* Role Icon */}
+        <div className="relative z-10 p-3 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 shadow-inner mb-2">
+          <IconComponent size={28} className="text-white drop-shadow-md" />
+        </div>
+        
+        {/* Member initials */}
+        <span className="relative z-10 text-xs font-heading font-extrabold uppercase tracking-widest text-white/90 bg-black/25 px-2.5 py-0.5 rounded-full border border-white/5">
+          {member.initials}
+        </span>
+      </div>
+    );
+  };
 
   return (
     <PageWrapper>
@@ -42,13 +71,10 @@ const Team = () => {
             {founders.map((member) => (
               <div 
                 key={member.id}
-                className="group bg-white border border-slate-100 rounded-24 p-8 shadow-premium hover:shadow-premiumHover hover:-translate-y-1.5 transition-all duration-300 flex flex-col md:flex-row gap-8 items-start"
+                className="group glass-card-premium rounded-24 p-8 flex flex-col md:flex-row gap-8 items-start"
               >
                 {/* Photo Placeholder Gradient */}
-                <div className={`w-32 h-32 md:w-36 md:h-36 shrink-0 rounded-2xl bg-gradient-to-tr ${member.gradient} flex items-center justify-center text-white text-3xl font-heading font-extrabold shadow-md group-hover:scale-105 transition-transform duration-300 relative overflow-hidden`}>
-                  <div className="absolute inset-0 bg-white/10 group-hover:bg-transparent transition-colors"></div>
-                  {member.initials}
-                </div>
+                {renderTeamAvatar(member)}
 
                 {/* Member Info */}
                 <div className="flex-1 flex flex-col justify-between h-full">
@@ -106,11 +132,9 @@ const Team = () => {
               {ceo.map((member) => (
                 <div 
                   key={member.id}
-                  className="group bg-white border border-slate-100 rounded-24 p-8 shadow-premium hover:shadow-premiumHover hover:-translate-y-1.5 transition-all duration-300 flex flex-col md:flex-row gap-8 items-start"
+                  className="group glass-card-premium rounded-24 p-8 flex flex-col md:flex-row gap-8 items-start"
                 >
-                  <div className={`w-32 h-32 md:w-36 md:h-36 shrink-0 rounded-2xl bg-gradient-to-tr ${member.gradient} flex items-center justify-center text-white text-3xl font-heading font-extrabold shadow-md group-hover:scale-105 transition-transform duration-300`}>
-                    {member.initials}
-                  </div>
+                  {renderTeamAvatar(member)}
                   <div className="flex-1 flex flex-col justify-between h-full">
                     <div>
                       <h3 className="font-heading font-bold text-lg text-slateText group-hover:text-primary transition-colors">
@@ -153,11 +177,9 @@ const Team = () => {
             {coreMembers.map((member) => (
               <div 
                 key={member.id}
-                className="group bg-white border border-slate-100 rounded-24 p-8 shadow-premium hover:shadow-premiumHover hover:-translate-y-1.5 transition-all duration-300 flex flex-col md:flex-row gap-8 items-start"
+                className="group glass-card-premium rounded-24 p-8 flex flex-col md:flex-row gap-8 items-start"
               >
-                <div className={`w-32 h-32 md:w-36 md:h-36 shrink-0 rounded-2xl bg-gradient-to-tr ${member.gradient} flex items-center justify-center text-white text-3xl font-heading font-extrabold shadow-md group-hover:scale-105 transition-transform duration-300`}>
-                  {member.initials}
-                </div>
+                {renderTeamAvatar(member)}
                 <div className="flex-1 flex flex-col justify-between h-full">
                   <div>
                     <h3 className="font-heading font-bold text-lg text-slateText group-hover:text-primary transition-colors">

@@ -8,7 +8,7 @@ import {
 import PageWrapper from '../../components/layout/PageWrapper';
 import { servicesData } from '../../data/servicesData';
 import { projectsData } from '../../data/projectsData';
-import { testimonialsData, partnerLogos } from '../../data/testimonialsData';
+import { testimonialsData } from '../../data/testimonialsData';
 
 const Home = () => {
   const navigate = useNavigate();
@@ -203,25 +203,6 @@ const Home = () => {
           {/* Laptop Base Stand / Shadow */}
           <div className="mx-auto w-[92%] h-1 bg-slate-900/10 rounded-full filter blur-sm"></div>
         </motion.div>
-      </section>
-
-      {/* Partners section */}
-      <section className="bg-white border-y border-slate-100 py-10">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col items-center">
-          <span className="text-xs font-semibold text-slateSecondary uppercase tracking-wider mb-6">
-            Trusted by innovators worldwide
-          </span>
-          <div className="w-full flex flex-wrap justify-center items-center gap-x-16 gap-y-6">
-            {partnerLogos.map((logoName, idx) => (
-              <span 
-                key={idx} 
-                className="font-heading font-extrabold text-lg md:text-xl text-slateSecondary/40 hover:text-slateSecondary/80 transition-colors duration-300 cursor-default"
-              >
-                {logoName}
-              </span>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Why Choose Us Section */}

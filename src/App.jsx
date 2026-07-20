@@ -5,6 +5,7 @@ import { AnimatePresence } from 'framer-motion';
 // Layout components
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import ContactPopup from './components/ui/ContactPopup';
 
 // Pages
 import Home from './pages/Home';
@@ -57,9 +58,10 @@ function App() {
           <AnimatedRoutes />
         </main>
         <Footer />
+        <ContactPopup />
 
         {/* Floating WhatsApp Contact Button */}
-        <div className="fixed bottom-6 left-6 z-50 flex items-center gap-3 group">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 group flex-row-reverse">
           <a
             href="https://wa.me/917099715845"
             target="_blank"
@@ -80,7 +82,7 @@ function App() {
           </a>
 
           {/* Styled popout bubble */}
-          <div className="bg-slate-900 text-white text-xs font-heading font-medium px-3 py-1.5 rounded-lg shadow-lg opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none whitespace-nowrap border border-slate-800">
+          <div className="bg-slate-900 text-white text-xs font-heading font-medium px-3 py-1.5 rounded-lg shadow-lg opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none whitespace-nowrap border border-slate-800">
             Chat on WhatsApp
           </div>
         </div>

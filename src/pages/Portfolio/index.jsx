@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { 
   ArrowRight, ExternalLink, X, Check, Award, 
-  Layers, AppWindow, Cpu, Eye 
+  Layers, AppWindow, Cpu, Eye, TrendingUp, Bot,
+  Sparkles, UtensilsCrossed, ShoppingBag, Activity, Globe
 } from 'lucide-react';
 import PageWrapper from '../../components/layout/PageWrapper';
 import { projectsData } from '../../data/projectsData';
@@ -9,6 +10,218 @@ import { projectsData } from '../../data/projectsData';
 const Portfolio = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeCaseStudy, setActiveCaseStudy] = useState(null);
+
+  const renderProjectMockup = (project) => {
+    switch (project.id) {
+      case 'apex-dashboard':
+        return (
+          <div className="w-[85%] h-28 bg-slate-900/60 backdrop-blur-md rounded-xl border border-white/10 p-3 flex flex-col justify-between shadow-lg">
+            <div className="flex justify-between items-center border-b border-white/5 pb-1.5">
+              <div className="flex items-center gap-1.5">
+                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                <span className="text-[10px] font-semibold text-slate-300">Live Analytics</span>
+              </div>
+              <span className="text-[8px] text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                <TrendingUp size={8} /> +12.4%
+              </span>
+            </div>
+            <div className="flex-grow flex items-end gap-1 pt-2 h-10">
+              <div className="w-full bg-white/10 h-[20%] rounded-t-sm"></div>
+              <div className="w-full bg-white/10 h-[40%] rounded-t-sm"></div>
+              <div className="w-full bg-white/15 h-[35%] rounded-t-sm"></div>
+              <div className="w-full bg-white/20 h-[60%] rounded-t-sm"></div>
+              <div className="w-full bg-primary/40 h-[75%] rounded-t-sm"></div>
+              <div className="w-full bg-primary/70 h-[90%] rounded-t-sm"></div>
+            </div>
+            <div className="flex justify-between items-center text-[8px] text-slate-400 pt-1.5 border-t border-white/5">
+              <span>08:00 AM</span>
+              <span>12:00 PM</span>
+              <span className="font-bold text-white">$45,210.00</span>
+            </div>
+          </div>
+        );
+      case 'aurora-ai':
+        return (
+          <div className="w-[85%] h-28 bg-slate-900/60 backdrop-blur-md rounded-xl border border-white/10 p-3 flex flex-col justify-between shadow-lg text-left">
+            <div className="flex justify-between items-center border-b border-white/5 pb-1.5">
+              <div className="flex items-center gap-1.5">
+                <Bot size={10} className="text-violet-400" />
+                <span className="text-[10px] font-semibold text-slate-300">Aurora AI Writer</span>
+              </div>
+              <Sparkles size={10} className="text-violet-400 animate-pulse" />
+            </div>
+            <div className="flex-grow flex flex-col gap-1.5 justify-center">
+              <div className="bg-white/10 px-2 py-1 rounded text-[9px] text-white/90 leading-tight">
+                "Modern design standards bridge agency code..."
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="text-[7px] text-violet-400 font-bold bg-violet-500/10 px-1.5 py-0.5 rounded">Suggested</span>
+                <span className="text-[7px] text-slate-400">"Modern web engineering yields..."</span>
+              </div>
+            </div>
+            <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+              <div className="bg-gradient-to-r from-violet-500 to-fuchsia-500 h-full w-[85%]"></div>
+            </div>
+          </div>
+        );
+      case 'velvet-cuisine':
+        return (
+          <div className="w-[85%] h-28 bg-slate-900/60 backdrop-blur-md rounded-xl border border-white/10 p-3 flex flex-col justify-between shadow-lg">
+            <div className="flex justify-between items-center border-b border-white/5 pb-1.5">
+              <div className="flex items-center gap-1.5">
+                <UtensilsCrossed size={10} className="text-amber-400" />
+                <span className="text-[10px] font-semibold text-slate-300">Velvet Fine Dining</span>
+              </div>
+              <span className="text-[8px] text-amber-400 border border-amber-500/20 px-1.5 py-0.5 rounded">Table 12</span>
+            </div>
+            <div className="flex items-center gap-3 justify-center py-1">
+              <div className="w-10 h-10 rounded-full border border-white/10 bg-gradient-to-tr from-stone-800 to-amber-950/60 flex items-center justify-center">
+                <div className="w-6 h-6 rounded-full border border-white/10 bg-white/5 flex items-center justify-center">
+                  <div className="w-3 h-3 rounded-full bg-amber-500/30"></div>
+                </div>
+              </div>
+              <div className="flex flex-col gap-1 text-[8px] text-slate-400">
+                <span className="text-white font-medium">Caviar D'Aquitaine</span>
+                <span>$180 • Ordered 12m ago</span>
+                <span className="text-emerald-400 font-medium">Prepared & Serving</span>
+              </div>
+            </div>
+          </div>
+        );
+      case 'zenith-ecommerce':
+        return (
+          <div className="w-[85%] h-28 bg-slate-900/60 backdrop-blur-md rounded-xl border border-white/10 p-3 flex flex-col justify-between shadow-lg">
+            <div className="flex justify-between items-center border-b border-white/5 pb-1.5">
+              <span className="text-[10px] font-semibold text-slate-300">Zenith Apparel</span>
+              <div className="flex gap-1">
+                <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                <div className="w-2.5 h-2.5 rounded-full bg-blue-400"></div>
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+              </div>
+            </div>
+            <div className="flex gap-2.5 items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white/60">
+                <ShoppingBag size={16} />
+              </div>
+              <div className="flex-grow flex flex-col gap-0.5 text-left">
+                <span className="text-[9px] font-semibold text-white">Classic Trench Coat</span>
+                <span className="text-[8px] text-slate-400">Size L / Midnight Black</span>
+                <span className="text-[9px] font-bold text-white">$249.00</span>
+              </div>
+            </div>
+            <div className="w-full bg-primary/20 hover:bg-primary/30 border border-primary/40 py-1 rounded text-center text-[8px] font-bold text-primary-light">
+              Add to Bag
+            </div>
+          </div>
+        );
+      case 'quantum-saas':
+        return (
+          <div className="w-[85%] h-28 bg-slate-900/60 backdrop-blur-md rounded-xl border border-white/10 p-3 flex flex-col justify-between shadow-lg">
+            <div className="flex justify-between items-center border-b border-white/5 pb-1.5">
+              <span className="text-[10px] font-semibold text-slate-300">Quantum Workspace</span>
+              <span className="text-[8px] text-rose-400 font-semibold bg-rose-500/10 px-1.5 py-0.5 rounded">Sprint #4</span>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 py-1">
+              <div className="bg-white/5 p-1 rounded flex flex-col gap-0.5 text-left border border-white/5">
+                <span className="text-[6px] uppercase font-bold text-slate-400">To Do</span>
+                <div className="w-full h-1 bg-white/20 rounded-sm"></div>
+                <div className="w-3/4 h-1 bg-white/20 rounded-sm"></div>
+              </div>
+              <div className="bg-white/5 p-1 rounded flex flex-col gap-0.5 text-left border border-white/5">
+                <span className="text-[6px] uppercase font-bold text-amber-400">In Progress</span>
+                <div className="w-full h-1 bg-amber-500/40 rounded-sm"></div>
+                <div className="w-1/2 h-1 bg-white/20 rounded-sm"></div>
+              </div>
+              <div className="bg-emerald-500/10 p-1 rounded flex flex-col gap-0.5 text-left border border-emerald-500/20">
+                <span className="text-[6px] uppercase font-bold text-emerald-400">Done</span>
+                <div className="w-full h-1 bg-emerald-500/60 rounded-sm"></div>
+                <div className="w-full h-1 bg-emerald-500/60 rounded-sm"></div>
+              </div>
+            </div>
+            <div className="flex justify-between items-center text-[7px] text-slate-400 pt-1 border-t border-white/5">
+              <span>12 Completed Tasks</span>
+              <span>85% Finished</span>
+            </div>
+          </div>
+        );
+      case 'pulse-health':
+        return (
+          <div className="w-[85%] h-28 bg-slate-900/60 backdrop-blur-md rounded-xl border border-white/10 p-3 flex flex-col justify-between shadow-lg">
+            <div className="flex justify-between items-center border-b border-white/5 pb-1.5">
+              <div className="flex items-center gap-1">
+                <Activity size={10} className="text-teal-400" />
+                <span className="text-[10px] font-semibold text-slate-300">Pulse Health E2E</span>
+              </div>
+              <span className="text-[8px] text-emerald-400 font-bold animate-pulse">● Connected</span>
+            </div>
+            <div className="flex items-center gap-2 justify-center py-1">
+              <div className="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-300 font-bold text-[10px]">
+                Dr.K
+              </div>
+              <div className="flex-grow flex flex-col text-left">
+                <span className="text-[9px] font-bold text-white">Jonathan's Vitals Sync</span>
+                <div className="flex items-end gap-0.5 h-5 pt-1">
+                  <div className="w-1 h-[20%] bg-teal-400 rounded-full"></div>
+                  <div className="w-1 h-[40%] bg-teal-400 rounded-full"></div>
+                  <div className="w-1 h-[90%] bg-emerald-400 rounded-full"></div>
+                  <div className="w-1 h-[10%] bg-teal-400 rounded-full"></div>
+                  <div className="w-1 h-[60%] bg-teal-400 rounded-full"></div>
+                  <div className="w-1 h-[30%] bg-teal-400 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 'lumina-branding':
+        return (
+          <div className="w-[85%] h-28 bg-slate-900/60 backdrop-blur-md rounded-xl border border-white/10 p-3 flex flex-col justify-between shadow-lg">
+            <div className="border border-white/10 rounded p-2 flex flex-col items-center justify-center gap-1.5 flex-grow">
+              <span className="text-center font-heading text-[10px] tracking-[0.2em] font-extrabold uppercase bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-200 bg-clip-text text-transparent">
+                L U M I N A
+              </span>
+              <div className="w-12 h-[1px] bg-amber-200/30"></div>
+              <span className="text-[6px] text-slate-400 uppercase tracking-widest font-semibold">Luxury Cosmetics</span>
+            </div>
+          </div>
+        );
+      case 'vortex-agency':
+        return (
+          <div className="w-[85%] h-28 bg-slate-900/60 backdrop-blur-md rounded-xl border border-white/10 p-3 flex flex-col justify-between shadow-lg">
+            <div className="flex justify-between items-center border-b border-white/5 pb-1.5">
+              <div className="flex items-center gap-1.5">
+                <Globe size={10} className="text-blue-400" />
+                <span className="text-[10px] font-semibold text-slate-300">Vortex Global Portal</span>
+              </div>
+              <span className="text-[7px] text-blue-400 font-bold bg-blue-500/10 px-1.5 py-0.5 rounded">140+ Countries</span>
+            </div>
+            <div className="flex-grow flex items-center justify-around py-1">
+              <div className="flex flex-col items-center">
+                <span className="text-[8px] text-slate-400 font-light">Global Advisory</span>
+                <span className="text-xs font-bold text-white mt-0.5">$1.2M+</span>
+              </div>
+              <div className="w-[1px] h-6 bg-white/10"></div>
+              <div className="flex flex-col items-center">
+                <span className="text-[8px] text-slate-400 font-light">Success Rate</span>
+                <span className="text-xs font-bold text-emerald-400 mt-0.5">99.4%</span>
+              </div>
+            </div>
+          </div>
+        );
+      default:
+        return (
+          <div className="w-[85%] h-24 bg-white/10 backdrop-blur-md rounded-xl border border-white/10 p-4 flex flex-col gap-2 shadow-lg">
+            <div className="flex justify-between items-center">
+              <div className="w-1/4 h-2 bg-white/30 rounded"></div>
+              <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center">
+                <Eye size={8} />
+              </div>
+            </div>
+            <div className="w-3/4 h-4 bg-white/50 rounded"></div>
+            <div className="w-1/2 h-2 bg-white/20 rounded"></div>
+          </div>
+        );
+    }
+  };
 
   const categories = [
     'All', 'Business', 'SaaS', 'AI', 'Restaurant', 
@@ -54,7 +267,7 @@ const Portfolio = () => {
               className={`px-5 py-2 rounded-full text-sm font-sans font-medium transition-all duration-300 ${
                 selectedCategory === category
                   ? 'bg-primary text-white shadow-md shadow-primary/10'
-                  : 'bg-white border border-slate-200 text-slateSecondary hover:bg-slate-50 hover:text-slateText hover:border-slate-300'
+                  : 'bg-white/60 backdrop-blur-sm border border-slate-200 text-slateSecondary hover:bg-white hover:text-slateText hover:border-slate-300'
               }`}
             >
               {category}
@@ -70,7 +283,7 @@ const Portfolio = () => {
             {filteredProjects.map((project) => (
               <div
                 key={project.id}
-                className="group bg-white border border-slate-100 rounded-24 overflow-hidden shadow-premium hover:shadow-premiumHover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                className="group glass-card-premium rounded-24 overflow-hidden flex flex-col justify-between"
               >
                 {/* Thumbnail Header */}
                 <div className="aspect-[16/10] relative overflow-hidden text-white">
@@ -100,16 +313,7 @@ const Portfolio = () => {
                     {/* Visual mockup block (only for gradient fallbacks) */}
                     {project.image && (typeof project.image === 'string' && project.image.startsWith('bg-')) && (
                       <div className="w-full flex items-center justify-center py-6">
-                        <div className="w-[85%] h-24 bg-white/10 backdrop-blur-md rounded-xl border border-white/10 p-4 flex flex-col gap-2 shadow-lg">
-                          <div className="flex justify-between items-center">
-                            <div className="w-1/4 h-2 bg-white/30 rounded"></div>
-                            <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center">
-                              <Eye size={8} />
-                            </div>
-                          </div>
-                          <div className="w-3/4 h-4 bg-white/50 rounded"></div>
-                          <div className="w-1/2 h-2 bg-white/20 rounded"></div>
-                        </div>
+                        {renderProjectMockup(project)}
                       </div>
                     )}
 

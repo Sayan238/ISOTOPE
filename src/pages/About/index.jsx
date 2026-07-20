@@ -2,7 +2,8 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
   History, Eye, Target, Award, Users, Compass, 
-  Lightbulb, Shield, ArrowRight, ArrowUpRight 
+  Lightbulb, Shield, ArrowRight, ArrowUpRight,
+  Coffee, Laptop, Presentation, Gamepad2
 } from 'lucide-react';
 import PageWrapper from '../../components/layout/PageWrapper';
 
@@ -64,6 +65,80 @@ const About = () => {
     { label: "Recreation Hub", bg: "from-stone-900 to-amber-950" }
   ];
 
+  const renderOfficeCardContent = (img) => {
+    let IconComponent = Laptop;
+    if (img.label === 'Collaborative Lounge') IconComponent = Coffee;
+    else if (img.label === 'Brainstorm Board') IconComponent = Presentation;
+    else if (img.label === 'Recreation Hub') IconComponent = Gamepad2;
+
+    return (
+      <>
+        {/* Decorative Grid Lines */}
+        <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:16px_16px]"></div>
+        
+        {/* Center Glow */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-24 h-24 rounded-full bg-white/5 filter blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+        </div>
+
+        {/* Top bar with HQ tag */}
+        <div className="flex justify-between items-start w-full relative z-10">
+          <span className="text-[9px] bg-white/10 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/10 w-fit">
+            ISOTOPE HQ
+          </span>
+          <div className="p-1.5 bg-white/5 rounded-lg border border-white/10">
+            <IconComponent size={14} className="text-white/80" />
+          </div>
+        </div>
+
+        {/* Floating illustrative components inside the card */}
+        <div className="flex-grow flex items-center justify-center relative z-10 w-full my-2">
+          {img.label === 'Collaborative Lounge' && (
+            <div className="flex items-center gap-1.5 bg-white/5 backdrop-blur-md p-2 rounded-xl border border-white/10 shadow-lg scale-95 group-hover:scale-100 transition-transform duration-300">
+              <div className="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+              <div className="w-8 h-1.5 bg-white/30 rounded-full"></div>
+              <div className="w-4 h-1.5 bg-white/20 rounded-full"></div>
+            </div>
+          )}
+          {img.label === 'Focus Workstation' && (
+            <div className="flex flex-col gap-1 bg-white/5 backdrop-blur-md p-2.5 rounded-xl border border-white/10 shadow-lg w-20 scale-95 group-hover:scale-100 transition-transform duration-300">
+              <div className="w-full h-1 bg-white/40 rounded-full"></div>
+              <div className="w-3/4 h-1 bg-white/20 rounded-full"></div>
+              <div className="flex justify-between items-center mt-1.5">
+                <div className="w-3 h-3 rounded-full bg-blue-400/30 border border-blue-400/40"></div>
+                <div className="w-6 h-1 bg-blue-400 rounded-full"></div>
+              </div>
+            </div>
+          )}
+          {img.label === 'Brainstorm Board' && (
+            <div className="flex flex-col gap-1 bg-white/5 backdrop-blur-md p-2.5 rounded-xl border border-white/10 shadow-lg w-24 scale-95 group-hover:scale-100 transition-transform duration-300 text-left">
+              <div className="text-[6px] text-white/50 font-bold uppercase tracking-wider">Concept A</div>
+              <div className="h-[1px] bg-white/10 w-full my-0.5"></div>
+              <div className="flex gap-1">
+                <div className="w-2 h-2 rounded bg-violet-400/40 border border-violet-400/50"></div>
+                <div className="w-2 h-2 rounded bg-blue-400/40 border border-blue-400/50"></div>
+                <div className="w-2 h-2 rounded bg-amber-400/40 border border-amber-400/50"></div>
+              </div>
+            </div>
+          )}
+          {img.label === 'Recreation Hub' && (
+            <div className="flex items-center gap-1.5 bg-white/5 backdrop-blur-md p-2.5 rounded-xl border border-white/10 shadow-lg scale-95 group-hover:scale-100 transition-transform duration-300">
+              <div className="w-5 h-2.5 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center">
+                <div className="w-1.5 h-1.5 rounded-full bg-amber-400"></div>
+              </div>
+              <span className="text-[7px] text-amber-300 font-bold">Lvl 99</span>
+            </div>
+          )}
+        </div>
+
+        {/* Bottom label */}
+        <span className="text-[10px] font-bold tracking-wide relative z-10 w-full text-left uppercase text-white/95 mt-auto">
+          {img.label}
+        </span>
+      </>
+    );
+  };
+
   return (
     <PageWrapper>
       {/* Hero Banner */}
@@ -117,10 +192,10 @@ const About = () => {
       </section>
 
       {/* Mission & Vision */}
-      <section className="bg-white border-y border-slate-100 py-24 px-6 md:px-12">
+      <section className="bg-white/40 backdrop-blur-md border-y border-slate-200/50 py-24 px-6 md:px-12">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Mission */}
-          <div className="p-8 rounded-24 bg-slate-50 border border-slate-200/60 flex gap-6 items-start">
+          <div className="glass-card-premium p-8 rounded-24 flex gap-6 items-start">
             <div className="p-4 bg-primary/10 text-primary rounded-2xl shrink-0">
               <Target size={24} />
             </div>
@@ -133,7 +208,7 @@ const About = () => {
           </div>
 
           {/* Vision */}
-          <div className="p-8 rounded-24 bg-slate-50 border border-slate-200/60 flex gap-6 items-start">
+          <div className="glass-card-premium p-8 rounded-24 flex gap-6 items-start">
             <div className="p-4 bg-primary/10 text-primary rounded-2xl shrink-0">
               <Eye size={24} />
             </div>
@@ -166,7 +241,7 @@ const About = () => {
               <div className="absolute -left-12 top-1.5 w-8 h-8 rounded-full bg-white border-2 border-primary flex items-center justify-center text-[10px] font-bold text-primary shadow-sm">
                 {idx + 1}
               </div>
-              <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-premium">
+              <div className="glass-card-premium p-6 rounded-2xl">
                 <span className="text-xs font-heading font-bold text-primary bg-primary/10 px-3 py-1 rounded-full uppercase tracking-wider">
                   {item.year}
                 </span>
@@ -181,7 +256,7 @@ const About = () => {
       </section>
 
       {/* Company Values */}
-      <section className="bg-white border-y border-slate-100 py-24 px-6 md:px-12">
+      <section className="bg-white/40 backdrop-blur-md border-y border-slate-200/50 py-24 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-semibold text-primary uppercase tracking-wider px-3 py-1 bg-primary/10 border border-primary/20 rounded-full">
@@ -199,7 +274,7 @@ const About = () => {
             {values.map((val, idx) => {
               const IconComp = val.icon;
               return (
-                <div key={idx} className="bg-slate-50 p-8 rounded-24 border border-slate-200/60 shadow-premium flex gap-6 items-start">
+                <div key={idx} className="glass-card-premium p-8 rounded-24 flex gap-6 items-start">
                   <div className="p-4 bg-white text-primary rounded-2xl shadow-sm shrink-0">
                     <IconComp size={24} />
                   </div>
@@ -229,7 +304,7 @@ const About = () => {
           
           <div className="grid grid-cols-2 gap-6 mt-10">
             {stats.map((stat, idx) => (
-              <div key={idx} className="bg-white p-6 border border-slate-100 rounded-2xl shadow-premium">
+              <div key={idx} className="glass-card-premium p-6 rounded-2xl">
                 <div className="font-heading font-extrabold text-2xl md:text-3xl text-primary">{stat.value}</div>
                 <div className="text-slateSecondary text-xs mt-1 font-medium">{stat.label}</div>
               </div>
@@ -246,11 +321,7 @@ const About = () => {
                 key={idx} 
                 className={`aspect-square rounded-2xl bg-gradient-to-tr ${img.bg} p-4 flex flex-col justify-between text-white shadow-premium relative group overflow-hidden`}
               >
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-300"></div>
-                <span className="text-[9px] bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/10 w-fit relative z-10">
-                  ISOTOPE HQ
-                </span>
-                <span className="text-[10px] font-bold relative z-10">{img.label}</span>
+                {renderOfficeCardContent(img)}
               </div>
             ))}
           </div>

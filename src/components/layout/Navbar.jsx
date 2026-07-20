@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Menu, X } from 'lucide-react';
+import { motion } from 'framer-motion';
 import logo from '../../assets/logo.png';
 
 const Navbar = () => {
@@ -41,13 +42,28 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
         {/* Logo and Brand */}
         <Link to="/" className="flex items-center gap-3 group">
-          <img 
-            src={logo} 
-            alt="ISOTOPE Logo" 
-            className="w-9 h-9 object-contain group-hover:scale-105 transition-transform duration-300"
-          />
-          <span className="font-heading font-extrabold text-2xl tracking-tight text-slateText">
-            ISOTOPE
+          <div className="animate-logo-float">
+            <motion.div
+              className="w-9 h-9 relative flex items-center justify-center"
+              whileHover={{ 
+                rotate: 360, 
+                scale: 1.15
+              }}
+              transition={{ type: "spring", stiffness: 150, damping: 10 }}
+            >
+              {/* Ambient logo blur glow */}
+              <div className="absolute inset-0 bg-primary/20 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <img 
+                src={logo} 
+                alt="ISOTOPE Logo" 
+                className="w-full h-full object-contain relative z-10"
+              />
+            </motion.div>
+          </div>
+          <span className="font-heading font-extrabold text-2xl tracking-tight text-slateText relative">
+            <span className="bg-gradient-to-r from-slateText via-primary to-slateText bg-[length:200%_auto] bg-clip-text text-transparent group-hover:animate-text-shimmer transition-all duration-300">
+              ISOTOPE
+            </span>
           </span>
         </Link>
 

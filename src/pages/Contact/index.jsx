@@ -30,7 +30,9 @@ const Contact = () => {
     setSubmitSuccess(null);
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/viyoyi", {
+      const formId = import.meta.env.VITE_FORMSPARK_FORM_ID || "YOUR_FORMSPARK_FORM_ID_HERE";
+      
+      const response = await fetch(`https://submit-form.com/${formId}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -43,8 +45,10 @@ const Contact = () => {
           phone: formData.phone,
           service: formData.service,
           message: formData.message,
-          _subject: `New Lead from ISOTOPE Intake Form: ${formData.name}`,
-          _captcha: "false"
+          _email: {
+            subject: `New Lead from ISOTOPE Intake Form: ${formData.name}`,
+            from: "ISOTOPE Intake Brief"
+          }
         })
       });
 
@@ -59,8 +63,20 @@ const Contact = () => {
           message: ''
         });
       } else {
-        const result = await response.json();
-        throw new Error(result.message || "Form submission failed.");
+        let errorMessage = "Form submission failed.";
+        try {
+          const contentType = response.headers.get("content-type");
+          if (contentType && contentType.includes("application/json")) {
+            const result = await response.json();
+            errorMessage = result.message || errorMessage;
+          } else {
+            const text = await response.text();
+            errorMessage = text || errorMessage;
+          }
+        } catch (e) {
+          // Fallback to default message
+        }
+        throw new Error(errorMessage);
       }
     } catch (err) {
       setSubmitError(err.message || "Failed to submit lead. Please try again.");
@@ -110,7 +126,7 @@ const Contact = () => {
       {/* Main Grid: Form & Info */}
       <section className="px-6 md:px-12 pb-24 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
         {/* Contact Form Column */}
-        <div className="bg-white p-8 md:p-12 border border-slate-100 rounded-24 shadow-premium">
+        <div className="glass-card-premium p-8 md:p-12 rounded-24">
           <h2 className="font-heading font-bold text-xl text-slateText mb-8">Intake Brief</h2>
           
           {submitSuccess ? (
@@ -250,7 +266,7 @@ const Contact = () => {
         {/* Company Info Column */}
         <div className="flex flex-col gap-8">
           {/* Info Card List */}
-          <div className="bg-slate-50 border border-slate-200/60 p-8 rounded-24 shadow-premium flex flex-col gap-2">
+          <div className="glass-card-premium p-8 rounded-24 flex flex-col gap-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slateSecondary">General Inquiry</span>
             <a href="mailto:help.isotope@gmail.com" className="text-sm font-semibold text-primary hover:underline">
               help.isotope@gmail.com
@@ -258,7 +274,7 @@ const Contact = () => {
           </div>
 
           {/* Social Links card */}
-          <div className="bg-white p-6 border border-slate-100 rounded-24 shadow-premium flex items-center justify-between">
+          <div className="glass-card-premium p-6 rounded-24 flex items-center justify-between">
             <span className="text-xs font-semibold text-slateText uppercase tracking-wider">Follow Us</span>
             <div className="flex items-center gap-4">
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="p-2.5 bg-slate-50 hover:bg-primary/10 hover:text-primary rounded-xl transition-colors text-slateSecondary">
@@ -286,7 +302,7 @@ const Contact = () => {
             {contactFaqs.map((faq, idx) => {
               const isFaqActive = activeFaq === idx;
               return (
-                <div key={idx} className="bg-white rounded-xl border border-slate-100 shadow-premium overflow-hidden transition-all duration-300">
+                <div key={idx} className="glass-card-premium rounded-xl overflow-hidden">
                   <button
                     onClick={() => toggleFaq(idx)}
                     type="button"
