@@ -1,13 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X, LogOut, LogIn, User } from 'lucide-react';
 import { motion } from 'framer-motion';
 import logo from '../../assets/logo.png';
+import { useAuth } from '../../context/AuthContext';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const navigate = useNavigate();
+  const { currentUser, logout } = useAuth();
+
+  const handleAuthAction = async () => {
+    if (currentUser) {
+      await logout();
+      navigate('/');
+    } else {
+      navigate('/login');
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -87,13 +99,52 @@ const Navbar = () => {
         </div>
 
         {/* Desktop CTA */}
-        <div className="hidden lg:flex">
-          <button 
-            onClick={() => navigate('/contact')}
-            className="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-full font-sans text-sm font-semibold hover:bg-primary-dark transition-all duration-300 shadow-premium hover:shadow-premiumHover active:scale-95"
-          >
-            Get Started <ArrowRight size={15} />
-          </button>
+        <div className="hidden lg:flex items-center gap-4 relative">
+          {currentUser ? (
+            <div className="relative">
+              <button 
+                onClick={() => setIsProfileOpen(!isProfileOpen)}
+                className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-primary overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+              >
+                {currentUser.photoURL ? (
+                  <img src={currentUser.photoURL} alt="Profile" className="w-full h-full object-cover" />
+                ) : (
+                  <User className="w-5 h-5 text-slate-500 dark:text-slate-400" />
+                )}
+              </button>
+
+              {/* Profile Dropdown */}
+              {isProfileOpen && (
+                <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-xl shadow-lg py-2 border border-slate-100 dark:border-slate-700 animate-fadeIn">
+                  <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-700 mb-2">
+                    <p className="text-sm font-semibold text-slate-800 dark:text-white truncate">
+                      {currentUser.displayName || 'User'}
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                      {currentUser.email}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setIsProfileOpen(false);
+                      handleAuthAction();
+                    }}
+                    className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-slate-50 dark:hover:bg-slate-700/50 flex items-center gap-2 transition-colors"
+                  >
+                    <LogOut size={15} />
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <button 
+              onClick={handleAuthAction}
+              className="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-full font-sans text-sm font-semibold hover:bg-primary-dark transition-all duration-300 shadow-premium hover:shadow-premiumHover active:scale-95"
+            >
+              Login <LogIn size={15} />
+            </button>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -125,15 +176,46 @@ const Navbar = () => {
               {link.label}
             </NavLink>
           ))}
-          <button
-            onClick={() => {
-              setIsOpen(false);
-              navigate('/contact');
-            }}
-            className="flex items-center justify-center gap-2 w-full mt-4 py-3 bg-primary text-white rounded-xl font-sans text-sm font-semibold hover:bg-primary-dark transition-all duration-300"
-          >
-            Get Started <ArrowRight size={15} />
-          </button>
+          {currentUser ? (
+            <div className="mt-4 flex flex-col gap-4 border-t border-slate-200 dark:border-slate-700 pt-4">
+              <div className="flex items-center gap-3 px-3">
+                <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 border border-primary overflow-hidden flex-shrink-0 flex items-center justify-center">
+                  {currentUser.photoURL ? (
+                    <img src={currentUser.photoURL} alt="Profile" className="w-full h-full object-cover" />
+                  ) : (
+                    <User className="w-5 h-5 text-slate-500 dark:text-slate-400" />
+                  )}
+                </div>
+                <div className="overflow-hidden">
+                  <p className="text-sm font-semibold text-slate-800 dark:text-white truncate">
+                    {currentUser.displayName || 'User'}
+                  </p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                    {currentUser.email}
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  handleAuthAction();
+                }}
+                className="flex items-center justify-center gap-2 w-full py-3 bg-red-50 text-red-600 rounded-xl font-sans text-sm font-semibold hover:bg-red-100 transition-all duration-300"
+              >
+                Logout <LogOut size={15} />
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                handleAuthAction();
+              }}
+              className="flex items-center justify-center gap-2 w-full mt-4 py-3 bg-primary text-white rounded-xl font-sans text-sm font-semibold hover:bg-primary-dark transition-all duration-300"
+            >
+              Login <LogIn size={15} />
+            </button>
+          )}
         </div>
       )}
     </nav>
