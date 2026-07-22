@@ -11,8 +11,8 @@ export const teamData = [
     gradient: "from-blue-500 to-indigo-600"
   },
   {
-    id: "sougato-kundu",
-    name: "Sougato Kundu",
+    id: "sougata-kundu",
+    name: "Sougata Kundu",
     position: "Co-Founder & AI/ML Engineer",
     role: "Founder",
     bio: "Co-Founder specializing in training and fine-tuning custom AI models, designing machine learning pipelines, and optimizing neural networks.",

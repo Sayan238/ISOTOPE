@@ -15,7 +15,7 @@ const Team = () => {
   const renderTeamAvatar = (member) => {
     let IconComponent = User;
     if (member.id === 'sayan-barman') IconComponent = Terminal;
-    else if (member.id === 'sougato-kundu') IconComponent = Code;
+    else if (member.id === 'sougata-kundu') IconComponent = Code;
     else if (member.id === 'pritam-sarkar') IconComponent = Briefcase;
     else if (member.id === 'soham-mangal') IconComponent = Cpu;
     else if (member.id === 'sagnik-bera') IconComponent = PenTool;

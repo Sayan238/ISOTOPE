@@ -37,7 +37,7 @@ const About = () => {
     {
       year: "2024",
       title: "The Genesis",
-      description: "Sayan Barman and Sougato Kundu founded ISOTOPE in India to build high-end web experiences that bridge design and code."
+      description: "Sayan Barman and Sougata Kundu founded ISOTOPE in India to build high-end web experiences that bridge design and code."
     },
     {
       year: "2025",
@@ -162,7 +162,7 @@ const About = () => {
             Bridging Design Excellence and Engineering Rigor
           </h2>
           <p className="text-slateSecondary text-sm md:text-base mt-6 font-light leading-relaxed">
-            At ISOTOPE, we believe that design isn't just about looking good—it's about usability, speed, and conversion. Our founders, Sayan and Sougato, recognized that many companies struggle with slow, generic interfaces that fail to represent their brand's luxury quality.
+            At ISOTOPE, we believe that design isn't just about looking good—it's about usability, speed, and conversion. Our founders, Sayan and Sougata, recognized that many companies struggle with slow, generic interfaces that fail to represent their brand's luxury quality.
           </p>
           <p className="text-slateSecondary text-sm md:text-base mt-4 font-light leading-relaxed">
             By building modular design systems in React and optimizing database pipelines, we ensure our clients receive secure, blazing-fast, and visually memorable web systems.
@@ -336,7 +336,7 @@ const About = () => {
               Get to know us better
             </h2>
             <p className="mt-4 text-white/80 font-light text-sm md:text-base">
-              Set up a direct meet with founders Sayan Barman or Sougato Kundu to learn more.
+              Set up a direct meet with founders Sayan Barman or Sougata Kundu to learn more.
             </p>
             <button 
               onClick={() => navigate('/contact')}
