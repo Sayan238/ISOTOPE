@@ -35,26 +35,26 @@ const About = () => {
 
   const timeline = [
     {
-      year: "2024",
-      title: "The Genesis",
-      description: "Sayan Barman and Sougato Kundu founded ISOTOPE in India to build high-end web experiences that bridge design and code."
-    },
-    {
-      year: "2025",
-      title: "Expanding Reach",
-      description: "Scaled operations, hired top talent (CEO Pritam Sarkar, engineers Soham & Sagnik), and served 50+ clients globally."
-    },
-    {
       year: "2026",
+      title: "The Genesis",
+      description: "Sayan Barman and Sougata Kundu founded ISOTOPE in India to build high-end web experiences that bridge design and code."
+    },
+    {
+      year: "2027",
+      title: "Expanding Reach",
+      description: "Dedicated to scaling our footprint across India by delivering premium, high-performance web solutions at accessible price points."
+    },
+    {
+      year: "2028",
       title: "AI Integration & SaaS Leadership",
-      description: "Integrated custom LLMs and advanced automation tools into our design ecosystem, supporting 120+ active projects."
+      description: "Integrated custom LLMs and advanced automation tools into our design ecosystem, supporting 2+ active projects."
     }
   ];
 
   const stats = [
     { value: "5", label: "Core Specialists" },
-    { value: "120+", label: "Clients Served" },
-    { value: "3+", label: "Years of Growth" },
+    { value: "2+", label: "Clients Served" },
+    { value: "1+", label: "Years of Growth" },
     { value: "100%", label: "Delivery Success" }
   ];
 
@@ -162,7 +162,7 @@ const About = () => {
             Bridging Design Excellence and Engineering Rigor
           </h2>
           <p className="text-slateSecondary text-sm md:text-base mt-6 font-light leading-relaxed">
-            At ISOTOPE, we believe that design isn't just about looking good—it's about usability, speed, and conversion. Our founders, Sayan and Sougato, recognized that many companies struggle with slow, generic interfaces that fail to represent their brand's luxury quality.
+            At ISOTOPE, we believe that design isn't just about looking good—it's about usability, speed, and conversion. Our founders, Sayan and Sougata, recognized that many companies struggle with slow, generic interfaces that fail to represent their brand's luxury quality.
           </p>
           <p className="text-slateSecondary text-sm md:text-base mt-4 font-light leading-relaxed">
             By building modular design systems in React and optimizing database pipelines, we ensure our clients receive secure, blazing-fast, and visually memorable web systems.
@@ -180,12 +180,8 @@ const About = () => {
             <div className="font-heading font-semibold text-xl leading-relaxed">
               "We have engineered digital products that collectively process millions in transaction volume weekly."
             </div>
-            <div className="flex justify-between items-end border-t border-slate-800 pt-6">
-              <div>
-                <div className="text-xs text-slate-400">Headquartered in</div>
-                <div className="text-sm font-semibold mt-1">India</div>
-              </div>
-              <div className="text-xs text-primary-light font-bold">EST. 2024</div>
+            <div className="flex justify-end items-end border-t border-slate-800 pt-6">
+              <div className="text-xs text-primary-light font-bold uppercase">Est. in 2026</div>
             </div>
           </div>
         </div>
@@ -336,7 +332,7 @@ const About = () => {
               Get to know us better
             </h2>
             <p className="mt-4 text-white/80 font-light text-sm md:text-base">
-              Set up a direct meet with founders Sayan Barman or Sougato Kundu to learn more.
+              Set up a direct meet with founders Sayan Barman or Sougata Kundu to learn more.
             </p>
             <button 
               onClick={() => navigate('/contact')}

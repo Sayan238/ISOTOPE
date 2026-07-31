@@ -134,7 +134,7 @@ const Contact = () => {
               <CheckCircle className="text-emerald-500" size={48} />
               <h3 className="font-heading font-bold text-lg text-emerald-800">Brief Received!</h3>
               <p className="text-emerald-700 text-sm font-light leading-relaxed max-w-xs mx-auto">
-                Your message has been sent to Sayan and Sougato. We will email you with open scheduling slots shortly.
+                Your message has been sent to Sayan and Sougata. We will email you with open scheduling slots shortly.
               </p>
               <button 
                 onClick={() => setSubmitSuccess(null)}

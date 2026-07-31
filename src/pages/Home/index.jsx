@@ -264,15 +264,15 @@ const Home = () => {
         {/* Home Stats Summary Row */}
         <div className="mt-16 bg-white border border-slate-100 rounded-24 p-8 md:p-12 shadow-premium grid grid-cols-2 lg:grid-cols-4 gap-8 text-center items-center">
           <div>
-            <div className="font-heading font-extrabold text-3xl md:text-4xl text-primary">500+</div>
-            <div className="text-slateSecondary text-xs md:text-sm mt-2 font-medium">Projects Completed</div>
+            <div className="font-heading font-extrabold text-3xl md:text-4xl text-primary">2+</div>
+            <div className="text-slateSecondary text-xs md:text-sm mt-2 font-medium">Projects Served</div>
           </div>
           <div>
             <div className="font-heading font-extrabold text-3xl md:text-4xl text-primary">98%</div>
             <div className="text-slateSecondary text-xs md:text-sm mt-2 font-medium">Client Satisfaction</div>
           </div>
           <div>
-            <div className="font-heading font-extrabold text-3xl md:text-4xl text-primary">120+</div>
+            <div className="font-heading font-extrabold text-3xl md:text-4xl text-primary">2+</div>
             <div className="text-slateSecondary text-xs md:text-sm mt-2 font-medium">Happy Clients</div>
           </div>
           <div>
