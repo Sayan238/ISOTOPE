@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Menu, X, LogOut, LogIn, User } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import logo from '../../assets/logo.png';
 import { useAuth } from '../../context/AuthContext';
 
@@ -9,6 +9,7 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const dropdownRef = React.useRef(null);
   const navigate = useNavigate();
   const { currentUser, logout } = useAuth();
 
@@ -20,6 +21,17 @@ const Navbar = () => {
       navigate('/login');
     }
   };
+
+  // Close profile dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsProfileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -73,7 +85,7 @@ const Navbar = () => {
             </motion.div>
           </div>
           <span className="font-heading font-extrabold text-2xl tracking-tight text-slateText relative">
-            <span className="bg-gradient-to-r from-slateText via-primary to-slateText bg-[length:200%_auto] bg-clip-text text-transparent group-hover:animate-text-shimmer transition-all duration-300">
+            <span className="bg-gradient-to-r from-cyan-400 via-red-500 to-indigo-600 bg-clip-text text-transparent">
               ISOTOPE
             </span>
           </span>
@@ -101,7 +113,7 @@ const Navbar = () => {
         {/* Desktop CTA */}
         <div className="hidden lg:flex items-center gap-4 relative">
           {currentUser ? (
-            <div className="relative">
+            <div className="relative" ref={dropdownRef}>
               <button 
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
                 className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-primary overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
@@ -114,28 +126,41 @@ const Navbar = () => {
               </button>
 
               {/* Profile Dropdown */}
-              {isProfileOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-xl shadow-lg py-2 border border-slate-100 dark:border-slate-700 animate-fadeIn">
-                  <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-700 mb-2">
-                    <p className="text-sm font-semibold text-slate-800 dark:text-white truncate">
-                      {currentUser.displayName || 'User'}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                      {currentUser.email}
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => {
-                      setIsProfileOpen(false);
-                      handleAuthAction();
-                    }}
-                    className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-slate-50 dark:hover:bg-slate-700/50 flex items-center gap-2 transition-colors"
+              <AnimatePresence>
+                {isProfileOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="absolute right-0 mt-3 w-64 bg-white/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-2xl shadow-premium border border-slate-200/50 dark:border-slate-700/50 overflow-hidden z-50"
                   >
-                    <LogOut size={15} />
-                    Logout
-                  </button>
-                </div>
-              )}
+                    {/* User Info Header */}
+                    <div className="p-4 bg-slate-50/50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-700/50">
+                      <p className="text-sm font-bold text-slate-800 dark:text-white truncate">
+                        {currentUser.displayName || 'User'}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 font-medium">
+                        {currentUser.email}
+                      </p>
+                    </div>
+
+                    {/* Menu Actions */}
+                    <div className="p-2">
+                      <button
+                        onClick={() => {
+                          setIsProfileOpen(false);
+                          handleAuthAction();
+                        }}
+                        className="w-full text-left px-3 py-2.5 text-sm font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-xl flex items-center gap-3 transition-all duration-200 group"
+                      >
+                        <LogOut size={16} className="group-hover:-translate-x-0.5 transition-transform" />
+                        Sign Out
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           ) : (
             <button 

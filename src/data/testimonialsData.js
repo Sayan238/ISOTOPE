@@ -87,7 +87,7 @@ export const successStories = [
 
 export const testimonialStats = [
   { value: "98%", label: "Client Satisfaction Score" },
-  { value: "150+", label: "Completed Projects" },
+  { value: "2+", label: "Projects Served" },
   { value: "4.9/5", label: "Average Clutch Rating" },
   { value: "24/7", label: "Dedicated Support" }
 ];

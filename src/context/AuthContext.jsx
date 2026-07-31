@@ -2,10 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { 
   onAuthStateChanged, 
   signInWithPopup, 
-  signOut,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  updateProfile
+  signOut
 } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
 
@@ -22,25 +19,6 @@ export function AuthProvider({ children }) {
   // Sign in with Google
   const loginWithGoogle = () => {
     return signInWithPopup(auth, googleProvider);
-  };
-
-  // Sign up with Email and Password
-  const signupWithEmail = async (email, password, name) => {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    // Update the display name right after registering
-    if (name) {
-      await updateProfile(userCredential.user, {
-        displayName: name
-      });
-      // Force refresh the current user state to reflect the new name
-      setCurrentUser({ ...userCredential.user, displayName: name });
-    }
-    return userCredential;
-  };
-
-  // Log in with Email and Password
-  const loginWithEmail = (email, password) => {
-    return signInWithEmailAndPassword(auth, email, password);
   };
 
   // Sign out
@@ -62,8 +40,6 @@ export function AuthProvider({ children }) {
   const value = {
     currentUser,
     loginWithGoogle,
-    signupWithEmail,
-    loginWithEmail,
     logout,
   };
 

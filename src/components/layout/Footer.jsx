@@ -24,10 +24,12 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
         {/* Brand Column */}
         <div className="lg:col-span-2 flex flex-col gap-6">
-          <Link to="/" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3 group">
             <img src={logo} alt="ISOTOPE Logo" className="w-8 h-8 object-contain" />
-            <span className="font-heading font-extrabold text-xl tracking-tight text-slateText">
-              ISOTOPE
+            <span className="font-heading font-extrabold text-xl tracking-tight text-slateText relative">
+              <span className="bg-gradient-to-r from-cyan-400 via-red-500 to-indigo-600 bg-clip-text text-transparent">
+                ISOTOPE
+              </span>
             </span>
           </Link>
           <p className="text-sm leading-relaxed max-w-sm">

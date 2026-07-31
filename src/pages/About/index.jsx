@@ -35,26 +35,26 @@ const About = () => {
 
   const timeline = [
     {
-      year: "2024",
+      year: "2026",
       title: "The Genesis",
       description: "Sayan Barman and Sougata Kundu founded ISOTOPE in India to build high-end web experiences that bridge design and code."
     },
     {
-      year: "2025",
+      year: "2027",
       title: "Expanding Reach",
-      description: "Scaled operations, hired top talent (CEO Pritam Sarkar, engineers Soham & Sagnik), and served 50+ clients globally."
+      description: "Dedicated to scaling our footprint across India by delivering premium, high-performance web solutions at accessible price points."
     },
     {
-      year: "2026",
+      year: "2028",
       title: "AI Integration & SaaS Leadership",
-      description: "Integrated custom LLMs and advanced automation tools into our design ecosystem, supporting 120+ active projects."
+      description: "Integrated custom LLMs and advanced automation tools into our design ecosystem, supporting 2+ active projects."
     }
   ];
 
   const stats = [
     { value: "5", label: "Core Specialists" },
-    { value: "120+", label: "Clients Served" },
-    { value: "3+", label: "Years of Growth" },
+    { value: "2+", label: "Clients Served" },
+    { value: "1+", label: "Years of Growth" },
     { value: "100%", label: "Delivery Success" }
   ];
 
@@ -180,12 +180,8 @@ const About = () => {
             <div className="font-heading font-semibold text-xl leading-relaxed">
               "We have engineered digital products that collectively process millions in transaction volume weekly."
             </div>
-            <div className="flex justify-between items-end border-t border-slate-800 pt-6">
-              <div>
-                <div className="text-xs text-slate-400">Headquartered in</div>
-                <div className="text-sm font-semibold mt-1">India</div>
-              </div>
-              <div className="text-xs text-primary-light font-bold">EST. 2024</div>
+            <div className="flex justify-end items-end border-t border-slate-800 pt-6">
+              <div className="text-xs text-primary-light font-bold uppercase">Est. in 2026</div>
             </div>
           </div>
         </div>

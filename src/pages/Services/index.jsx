@@ -220,38 +220,7 @@ const Services = () => {
         </div>
       </section>
 
-      {/* Technologies Section */}
-      <section className="bg-white/30 backdrop-blur-md border-y border-slate-200/50 py-24 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto text-center">
-          <span className="text-xs font-semibold text-primary uppercase tracking-wider px-3 py-1 bg-primary/10 border border-primary/20 rounded-full">
-            Technologies
-          </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slateText mt-4 tracking-tight">
-            Our Development Stack
-          </h2>
-          <p className="text-slateSecondary mt-4 font-light max-w-xl mx-auto">
-            We leverage stable technologies that yield speed, scalability, security, and developer productivity.
-          </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 max-w-4xl mx-auto text-left">
-            {techStack.map((category, idx) => (
-              <div key={idx} className="glass-card-premium p-6 rounded-24">
-                <span className="font-heading font-bold text-sm text-slateText">{category.category}</span>
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {category.items.map((item, itemIdx) => (
-                    <span 
-                      key={itemIdx} 
-                      className="text-xs bg-white/60 backdrop-blur-sm border border-slate-200/80 text-slateText px-3 py-1.5 rounded-lg shadow-sm font-medium"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Collapsible FAQs Section */}
       <section className="py-24 px-6 md:px-12 max-w-4xl mx-auto">

@@ -45,6 +45,7 @@ const AnimatedRoutes = () => {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/contact" element={<Contact />} />
 
         {/* Protected Routes */}
         <Route path="/services" element={<ProtectedRoute><Services /></ProtectedRoute>} />
@@ -52,7 +53,6 @@ const AnimatedRoutes = () => {
         <Route path="/portfolio" element={<ProtectedRoute><Portfolio /></ProtectedRoute>} />
         <Route path="/team" element={<ProtectedRoute><Team /></ProtectedRoute>} />
         <Route path="/testimonials" element={<ProtectedRoute><Testimonials /></ProtectedRoute>} />
-        <Route path="/contact" element={<ProtectedRoute><Contact /></ProtectedRoute>} />
         
         {/* Fallback */}
         <Route path="*" element={<NotFound />} />
